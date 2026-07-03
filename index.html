@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYEVA Faouzane — Data Analyst</title>
+<meta name="description" content="Portfolio de AYEVA Faouzane, Data Analyst spécialisé en données climatiques et agricoles — Lomé, Togo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0817;
+  --surface:#151028;
+  --surface-2:#1D1735;
+  --line:#2A2347;
+  --violet:#8B5CF6;
+  --violet-soft:#A78BFA;
+  --cyan:#22D3EE;
+  --text:#EDEAF7;
+  --muted:#948CB4;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--violet);color:#fff}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(11,8,23,.72);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'IBM Plex Mono',monospace;font-size:.9rem;font-weight:500;text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--cyan)}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{text-decoration:none;font-size:.88rem;color:var(--muted);transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--text)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.lang-toggle{
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;cursor:pointer;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--text);
+  border-radius:999px;padding:6px 4px;display:flex;gap:2px;
+}
+.lang-toggle span{padding:3px 10px;border-radius:999px;color:var(--muted);transition:background .2s,color .2s}
+.lang-toggle span.on{background:var(--violet);color:#fff}
+
+/* ---------- HERO ---------- */
+header{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero-glow{
+  position:absolute;width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.22),transparent 65%);
+  top:-180px;right:-180px;pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;padding-top:96px;padding-bottom:48px}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--cyan);
+  letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px;display:block;
+}
+h1{font-size:clamp(2.5rem,6.5vw,4.4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.hero-role{
+  font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:600;
+  background:linear-gradient(90deg,var(--violet-soft),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:22px;font-family:'Sora',sans-serif;
+}
+.hero-desc{max-width:560px;color:var(--muted);font-size:1.05rem;margin-bottom:36px}
+.hero-desc strong{color:var(--text);font-weight:600}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  padding:12px 24px;border-radius:10px;font-weight:600;font-size:.92rem;
+  transition:transform .18s,box-shadow .18s,background .18s;cursor:pointer;border:none;
+  font-family:'Inter',sans-serif;
+}
+.btn-primary{background:var(--violet);color:#fff;box-shadow:0 0 0 rgba(139,92,246,0)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(139,92,246,.38)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{background:var(--surface);transform:translateY(-2px)}
+.btn-cv{border:1px solid var(--cyan);color:var(--cyan);background:transparent}
+.btn-cv:hover{background:rgba(34,211,238,.1);transform:translateY(-2px)}
+
+/* sparkline */
+.spark-card{
+  display:inline-block;background:rgba(21,16,40,.75);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 20px;backdrop-filter:blur(6px);
+}
+.spark-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.08em;margin-bottom:8px}
+.spark-label b{color:var(--cyan);font-weight:500}
+.spark-bars{display:flex;align-items:flex-end;gap:3px;height:44px}
+.spark-bars span{width:6px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--cyan),var(--violet));display:block}
+
+/* ---------- SECTIONS ---------- */
+section{padding:96px 0}
+.sec-head{margin-bottom:48px}
+.sec-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:16px;font-size:1.02rem}
+.about-text strong{color:var(--text);font-weight:600}
+.fact-list{display:flex;flex-direction:column;gap:14px}
+.fact{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 20px;display:flex;gap:14px;align-items:baseline;
+}
+.fact .k{font-family:'IBM Plex Mono',monospace;font-size:1.3rem;font-weight:500;color:var(--cyan);min-width:74px}
+.fact .v{color:var(--muted);font-size:.9rem}
+
+/* skills */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.skill-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;transition:border-color .2s,transform .2s;
+}
+.skill-card:hover{border-color:var(--violet);transform:translateY(-3px)}
+.skill-card h3{font-size:1.02rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.skill-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));flex-shrink:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--violet-soft);
+  border:1px solid var(--line);background:var(--surface-2);
+  padding:5px 11px;border-radius:999px;
+}
+
+/* filters */
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.filter-btn{
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;cursor:pointer;
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  padding:8px 18px;border-radius:999px;transition:all .2s;
+}
+.filter-btn:hover{border-color:var(--violet-soft);color:var(--text)}
+.filter-btn.on{background:var(--violet);border-color:var(--violet);color:#fff}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.proj{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;display:flex;flex-direction:column;gap:14px;
+  transition:border-color .2s,transform .2s,box-shadow .2s,opacity .3s;position:relative;overflow:hidden;
+}
+.proj.hidden{display:none}
+.proj:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 14px 40px rgba(34,211,238,.08)}
+.proj.featured{grid-column:1 / -1;background:linear-gradient(135deg,var(--surface) 0%,#1A1233 100%)}
+.proj.featured::after{
+  content:"";position:absolute;top:-90px;right:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.14),transparent 70%);pointer-events:none;
+}
+.proj-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.proj-type{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}
+.proj-badge{
+  font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:#0B0817;font-weight:500;
+  background:linear-gradient(90deg,var(--violet-soft),var(--cyan));
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+.proj h3{font-size:1.25rem;font-weight:700}
+.proj p{color:var(--muted);font-size:.94rem;flex-grow:1}
+.proj p strong{color:var(--text);font-weight:600}
+.proj-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.gh-link{
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;
+  color:var(--cyan);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  border-bottom:1px dashed transparent;transition:border-color .2s;
+}
+.gh-link:hover{border-bottom-color:var(--cyan)}
+.gh-link svg{width:15px;height:15px;fill:currentColor}
+
+/* timeline */
+.timeline{position:relative;padding-left:34px}
+.timeline::before{
+  content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--violet));border-radius:2px;
+}
+.tl-item{position:relative;padding-bottom:44px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--cyan);
+}
+.tl-date{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--cyan);letter-spacing:.06em;margin-bottom:6px}
+.tl-item h3{font-size:1.12rem;margin-bottom:6px}
+.tl-item .place{color:var(--violet-soft);font-size:.9rem;font-weight:500;margin-bottom:8px}
+.tl-item p{color:var(--muted);font-size:.94rem;max-width:620px}
+
+/* contact */
+.contact-card{
+  background:linear-gradient(135deg,var(--surface),#160F2E);
+  border:1px solid var(--line);border-radius:20px;padding:56px 48px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(600px circle at 50% -20%,rgba(139,92,246,.18),transparent 60%);
+  pointer-events:none;
+}
+.contact-card h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:14px;position:relative}
+.contact-card p{color:var(--muted);max-width:520px;margin:0 auto 30px;position:relative}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--muted)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:820px){
+  .nav-links{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  section{padding:72px 0}
+  .contact-card{padding:44px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top"><b>~/</b>ayeva-faouzane</a>
+    <ul class="nav-links">
+      <li><a href="#apropos" data-i18n="nav_about">À propos</a></li>
+      <li><a href="#competences" data-i18n="nav_skills">Compétences</a></li>
+      <li><a href="#projets" data-i18n="nav_projects">Projets</a></li>
+      <li><a href="#parcours" data-i18n="nav_path">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="lang-toggle" id="langToggle" aria-label="Changer de langue / Switch language">
+      <span id="langFR" class="on">FR</span><span id="langEN">EN</span>
+    </button>
+  </div>
+</nav>
+
+<header id="top">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="hero-glow"></div>
+  <div class="wrap hero-content">
+    <span class="eyebrow" data-i18n="hero_eyebrow">Lomé, Togo · Stage à l'ANAMET</span>
+    <h1>AYEVA Faouzane</h1>
+    <p class="hero-role" data-i18n="hero_role">Data Analyst · Ingénierie &amp; Analyse de Big Data</p>
+    <p class="hero-desc" data-i18n="hero_desc">
+      Je transforme les <strong>données climatiques et agricoles</strong> en décisions concrètes.
+      Étudiant en B3 IABD et stagiaire à l'Agence Nationale de la Météorologie du Togo,
+      je conçois des pipelines de machine learning, des tableaux de bord et des applications
+      complètes — de la donnée brute au produit final.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#projets" data-i18n="hero_btn_projects">Voir mes projets →</a>
+      <a class="btn btn-cv" href="cv-ayeva-faouzane.pdf" download data-i18n="hero_btn_cv">⬇ Télécharger mon CV</a>
+      <a class="btn btn-ghost" href="#contact" data-i18n="hero_btn_contact">Me contacter</a>
+    </div>
+    <div class="spark-card">
+      <div class="spark-label" data-i18n="spark_label">PLUVIOMÉTRIE · LOMÉ <b>1982 → 2024</b></div>
+      <div class="spark-bars" id="spark" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<section id="apropos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow" data-i18n="about_eyebrow">01 — À propos</span>
+      <h2 data-i18n="about_title">La donnée au service du terrain</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p data-i18n="about_p1">
+          Étudiant en 3ᵉ année d'<strong>Ingénierie &amp; Analyse de Big Data</strong> au Collège de Paris Supérieur
+          (Campus de Lomé), j'effectue actuellement un stage à l'<strong>ANAMET</strong>, sous la supervision
+          directe du Directeur Général.
+        </p>
+        <p data-i18n="about_p2">
+          Mon travail se situe à l'intersection de la <strong>météorologie, de l'agriculture et de la data science</strong> :
+          prévisions saisonnières, indices de risque climatique, recommandations de cultures. J'aime construire
+          des systèmes complets — du notebook d'entraînement au backend API, jusqu'à l'interface utilisateur.
+        </p>
+        <p data-i18n="about_p3">
+          Bilingue français / anglais, je documente et présente mes travaux dans les deux langues.
+        </p>
+      </div>
+      <div class="fact-list reveal">
+        <div class="fact"><span class="k counter" data-count="6" data-suffix="+">0</span><span class="v" data-i18n="fact1">projets data complets livrés (ML, BI, full-stack)</span></div>
+        <div class="fact"><span class="k counter" data-count="2.3" data-suffix="M" data-decimals="1">0</span><span class="v" data-i18n="fact2">d'observations traitées sur un seul projet de churn télécom</span></div>
+        <div class="fact"><span class="k counter" data-count="42">0</span><span class="v" data-i18n="fact3">années de données pluviométriques analysées (1982–2024)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow" data-i18n="skills_eyebrow">02 — Compétences</span>
+      <h2 data-i18n="skills_title">Stack technique</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3><span class="skill-dot"></span><span data-i18n="skills_cat1">Data Science &amp; ML</span></h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">R</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span>
+          <span class="tag">Random Forest</span><span class="tag">PCA · K-Means</span>
+          <span class="tag">TensorFlow / Keras</span><span class="tag">MLP</span><span class="tag">CNN</span>
+          <span class="tag">RNN · LSTM / GRU</span><span class="tag">Transformers</span><span class="tag">Transfer Learning</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="skill-dot"></span><span data-i18n="skills_cat2">BI &amp; Données</span></h3>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag" data-i18n="tag_excel">Excel avancé</span><span class="tag">SQL</span>
+          <span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">MongoDB</span>
+          <span class="tag">Data Warehouse</span><span class="tag">ETL</span><span class="tag">Dataviz</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="skill-dot"></span><span data-i18n="skills_cat3">Développement</span></h3>
+        <div class="tags">
+          <span class="tag">FastAPI</span><span class="tag">React 18</span><span class="tag">Streamlit</span>
+          <span class="tag">HTML / CSS / JS</span><span class="tag">PHP</span><span class="tag">Jupyter</span>
+          <span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">N8N</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="skill-dot"></span><span data-i18n="skills_cat4">Design &amp; Modélisation</span></h3>
+        <div class="tags">
+          <span class="tag">Figma</span><span class="tag">Canva</span><span class="tag">Photoshop</span>
+          <span class="tag">Illustrator</span><span class="tag">MERISE / UML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow" data-i18n="proj_eyebrow">03 — Projets</span>
+      <h2 data-i18n="proj_title">Réalisations sélectionnées</h2>
+    </div>
+
+    <div class="filter-row reveal" role="group" aria-label="Filtres de projets">
+      <button class="filter-btn on" data-filter="all" data-i18n="filter_all">Tous</button>
+      <button class="filter-btn" data-filter="ml" data-i18n="filter_ml">ML &amp; IA</button>
+      <button class="filter-btn" data-filter="bi" data-i18n="filter_bi">BI &amp; Analyse</button>
+      <button class="filter-btn" data-filter="fullstack" data-i18n="filter_fs">Full-stack</button>
+    </div>
+
+    <div class="proj-grid">
+
+      <article class="proj featured reveal" data-cat="fullstack ml">
+        <div class="proj-top">
+          <span class="proj-type">Full-stack · Machine Learning</span>
+          <span class="proj-badge" data-i18n="proj1_badge">Projet phare — ANAMET</span>
+        </div>
+        <h3 data-i18n="proj1_title">SIAD — Système Intelligent d'Aide à la Décision agricole</h3>
+        <p data-i18n="proj1_desc">
+          Plateforme complète d'aide à la décision pour l'agriculture togolaise :
+          <strong>recommandations de cultures</strong> (8 cultures, 5 régions), prévisions météo sur 14 jours,
+          indices de risque climatique et calendrier cultural interactif. Pipeline ML
+          (<strong>Random Forest</strong>, méthodologie <strong>FAO-56</strong>), backend
+          <strong>FastAPI</strong> à 8 endpoints REST auto-suffisant, frontend
+          <strong>React 18 + Recharts</strong> en thème sombre violet/cyan.
+        </p>
+        <div class="proj-foot">
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span>
+            <span class="tag">Random Forest</span><span class="tag">FAO-56</span><span class="tag">Recharts</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Lerast-a" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-i18n="gh_code">Voir le code</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="ml">
+        <div class="proj-top"><span class="proj-type">Deep Learning</span></div>
+        <h3 data-i18n="proj2_title">ClimaCast — Prévision climatique par réseaux récurrents</h3>
+        <p data-i18n="proj2_desc">
+          Modèles <strong>LSTM et GRU</strong> entraînés sur le Jena Climate Dataset pour la prévision
+          de température, avec correction d'overfitting et normalisation adaptée aux climats tropicaux.
+          Livré avec application <strong>Streamlit</strong>, rapport et présentation.
+        </p>
+        <div class="proj-foot">
+          <div class="tags">
+            <span class="tag">LSTM</span><span class="tag">GRU</span><span class="tag">Keras</span><span class="tag">Streamlit</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Lerast-a" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-i18n="gh_code">Voir le code</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="ml">
+        <div class="proj-top"><span class="proj-type">Machine Learning</span></div>
+        <h3 data-i18n="proj3_title">Prédiction du churn télécom</h3>
+        <p data-i18n="proj3_desc">
+          Analyse de <strong>2,3 millions d'observations</strong> : régression logistique avec régularisation
+          L1/L2, KNN et comparaison de modèles en supervisé ; <strong>PCA + K-Means</strong> pour la
+          segmentation client en non-supervisé.
+        </p>
+        <div class="proj-foot">
+          <div class="tags">
+            <span class="tag">Scikit-learn</span><span class="tag" data-i18n="tag_logreg">Régression logistique</span><span class="tag">PCA</span><span class="tag">K-Means</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Lerast-a" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-i18n="gh_code">Voir le code</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="bi">
+        <div class="proj-top"><span class="proj-type">Business Intelligence</span></div>
+        <h3 data-i18n="proj4_title">Data Warehouse météorologique — Power BI</h3>
+        <p data-i18n="proj4_desc">
+          Entrepôt de données et tableaux de bord <strong>Power BI</strong> sur les relevés 2024 de
+          <strong>5 stations météo togolaises</strong> : modélisation, nettoyage (locale française)
+          et visualisations décisionnelles.
+        </p>
+        <div class="proj-foot">
+          <div class="tags">
+            <span class="tag">Power BI</span><span class="tag" data-i18n="tag_model">Modélisation</span><span class="tag">DAX</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Lerast-a" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-i18n="gh_code">Voir le code</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="bi">
+        <div class="proj-top"><span class="proj-type" data-i18n="proj5_type">Base de données NoSQL</span></div>
+        <h3 data-i18n="proj5_title">EduTech Africa — MongoDB</h3>
+        <p data-i18n="proj5_desc">
+          Conception d'une base <strong>MongoDB</strong> pour une plateforme éducative :
+          opérations CRUD complètes et <strong>pipelines d'agrégation</strong> pour l'analyse
+          des parcours d'apprentissage.
+        </p>
+        <div class="proj-foot">
+          <div class="tags">
+            <span class="tag">MongoDB</span><span class="tag" data-i18n="tag_agg">Agrégation</span><span class="tag">NoSQL</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Lerast-a" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-i18n="gh_code">Voir le code</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-cat="bi">
+        <div class="proj-top"><span class="proj-type" data-i18n="proj6_type">Analyse de données</span></div>
+        <h3 data-i18n="proj6_title">Analyse pluviométrique 1982–2024</h3>
+        <p data-i18n="proj6_desc">
+          Étude de <strong>42 ans de données de pluie</strong> au Togo sous Excel : tendances,
+          saisonnalité et anomalies, en appui aux travaux de prévision saisonnière
+          (<strong>wass2s</strong>, Copernicus CDS).
+        </p>
+        <div class="proj-foot">
+          <div class="tags">
+            <span class="tag">Excel</span><span class="tag" data-i18n="tag_stats">Statistiques</span><span class="tag" data-i18n="tag_climate">Climat</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Lerast-a" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-i18n="gh_code">Voir le code</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="parcours" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow" data-i18n="path_eyebrow">04 — Parcours</span>
+      <h2 data-i18n="path_title">Formation &amp; expérience</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date" data-i18n="tl1_date">2026 — EN COURS</div>
+        <h3 data-i18n="tl1_title">Stagiaire Data — Direction Générale</h3>
+        <div class="place" data-i18n="tl1_place">ANAMET · Agence Nationale de la Météorologie du Togo</div>
+        <p data-i18n="tl1_desc">
+          Stage de trois mois sous la supervision du Directeur Général : développement du système SIAD,
+          mise en place de la prévision saisonnière (wass2s, Copernicus CDS) et conception d'une
+          automatisation de la communication météo (N8N + IA générative).
+        </p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">2023 — 2026</div>
+        <h3 data-i18n="tl2_title">Bachelor 3 — Ingénierie &amp; Analyse de Big Data (IABD)</h3>
+        <div class="place" data-i18n="tl2_place">Collège de Paris Supérieur · Campus de Lomé</div>
+        <p data-i18n="tl2_desc">
+          Machine learning supervisé et non supervisé, deep learning, data warehouse, bases NoSQL,
+          analyse Excel avancée et anglais professionnel de l'informatique.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <h2 data-i18n="contact_title">Travaillons ensemble</h2>
+      <p data-i18n="contact_desc">
+        Ouvert aux opportunités en data analyse, business intelligence et data science —
+        stage, alternance ou mission. Basé à Lomé, disponible en télétravail.
+      </p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:Ayvfsn@gmail.com">✉ Ayvfsn@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+22896652004">📞 96 65 20 04</a>
+        <a class="btn btn-ghost" href="https://github.com/Lerast-a" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/faouzane-ayeva-ab619536b" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-i18n="footer">© 2026 AYEVA Faouzane — conçu &amp; codé à Lomé, Togo</p>
+</footer>
+
+<script>
+/* ---------- i18n FR / EN ---------- */
+const I18N = {
+  fr: {
+    nav_about:"À propos", nav_skills:"Compétences", nav_projects:"Projets", nav_path:"Parcours",
+    hero_eyebrow:"Lomé, Togo · Stage à l'ANAMET",
+    hero_role:"Data Analyst · Ingénierie &amp; Analyse de Big Data",
+    hero_desc:"Je transforme les <strong>données climatiques et agricoles</strong> en décisions concrètes. Étudiant en B3 IABD et stagiaire à l'Agence Nationale de la Météorologie du Togo, je conçois des pipelines de machine learning, des tableaux de bord et des applications complètes — de la donnée brute au produit final.",
+    hero_btn_projects:"Voir mes projets →", hero_btn_cv:"⬇ Télécharger mon CV", hero_btn_contact:"Me contacter",
+    spark_label:"PLUVIOMÉTRIE · LOMÉ <b>1982 → 2024</b>",
+    about_eyebrow:"01 — À propos", about_title:"La donnée au service du terrain",
+    about_p1:"Étudiant en 3ᵉ année d'<strong>Ingénierie &amp; Analyse de Big Data</strong> au Collège de Paris Supérieur (Campus de Lomé), j'effectue actuellement un stage à l'<strong>ANAMET</strong>, sous la supervision directe du Directeur Général.",
+    about_p2:"Mon travail se situe à l'intersection de la <strong>météorologie, de l'agriculture et de la data science</strong> : prévisions saisonnières, indices de risque climatique, recommandations de cultures. J'aime construire des systèmes complets — du notebook d'entraînement au backend API, jusqu'à l'interface utilisateur.",
+    about_p3:"Bilingue français / anglais, je documente et présente mes travaux dans les deux langues.",
+    fact1:"projets data complets livrés (ML, BI, full-stack)",
+    fact2:"d'observations traitées sur un seul projet de churn télécom",
+    fact3:"années de données pluviométriques analysées (1982–2024)",
+    skills_eyebrow:"02 — Compétences", skills_title:"Stack technique",
+    skills_cat1:"Data Science &amp; ML", skills_cat2:"BI &amp; Données", skills_cat3:"Développement", skills_cat4:"Design &amp; Modélisation",
+    tag_excel:"Excel avancé",
+    proj_eyebrow:"03 — Projets", proj_title:"Réalisations sélectionnées",
+    filter_all:"Tous", filter_ml:"ML &amp; IA", filter_bi:"BI &amp; Analyse", filter_fs:"Full-stack",
+    gh_code:"Voir le code",
+    proj1_badge:"Projet phare — ANAMET",
+    proj1_title:"SIAD — Système Intelligent d'Aide à la Décision agricole",
+    proj1_desc:"Plateforme complète d'aide à la décision pour l'agriculture togolaise : <strong>recommandations de cultures</strong> (8 cultures, 5 régions), prévisions météo sur 14 jours, indices de risque climatique et calendrier cultural interactif. Pipeline ML (<strong>Random Forest</strong>, méthodologie <strong>FAO-56</strong>), backend <strong>FastAPI</strong> à 8 endpoints REST auto-suffisant, frontend <strong>React 18 + Recharts</strong> en thème sombre violet/cyan.",
+    proj2_title:"ClimaCast — Prévision climatique par réseaux récurrents",
+    proj2_desc:"Modèles <strong>LSTM et GRU</strong> entraînés sur le Jena Climate Dataset pour la prévision de température, avec correction d'overfitting et normalisation adaptée aux climats tropicaux. Livré avec application <strong>Streamlit</strong>, rapport et présentation.",
+    proj3_title:"Prédiction du churn télécom",
+    proj3_desc:"Analyse de <strong>2,3 millions d'observations</strong> : régression logistique avec régularisation L1/L2, KNN et comparaison de modèles en supervisé ; <strong>PCA + K-Means</strong> pour la segmentation client en non-supervisé.",
+    tag_logreg:"Régression logistique",
+    proj4_title:"Data Warehouse météorologique — Power BI",
+    proj4_desc:"Entrepôt de données et tableaux de bord <strong>Power BI</strong> sur les relevés 2024 de <strong>5 stations météo togolaises</strong> : modélisation, nettoyage (locale française) et visualisations décisionnelles.",
+    tag_model:"Modélisation",
+    proj5_type:"Base de données NoSQL",
+    proj5_title:"EduTech Africa — MongoDB",
+    proj5_desc:"Conception d'une base <strong>MongoDB</strong> pour une plateforme éducative : opérations CRUD complètes et <strong>pipelines d'agrégation</strong> pour l'analyse des parcours d'apprentissage.",
+    tag_agg:"Agrégation",
+    proj6_type:"Analyse de données",
+    proj6_title:"Analyse pluviométrique 1982–2024",
+    proj6_desc:"Étude de <strong>42 ans de données de pluie</strong> au Togo sous Excel : tendances, saisonnalité et anomalies, en appui aux travaux de prévision saisonnière (<strong>wass2s</strong>, Copernicus CDS).",
+    tag_stats:"Statistiques", tag_climate:"Climat",
+    path_eyebrow:"04 — Parcours", path_title:"Formation &amp; expérience",
+    tl1_date:"2026 — EN COURS",
+    tl1_title:"Stagiaire Data — Direction Générale",
+    tl1_place:"ANAMET · Agence Nationale de la Météorologie du Togo",
+    tl1_desc:"Stage de trois mois sous la supervision du Directeur Général : développement du système SIAD, mise en place de la prévision saisonnière (wass2s, Copernicus CDS) et conception d'une automatisation de la communication météo (N8N + IA générative).",
+    tl2_title:"Bachelor 3 — Ingénierie &amp; Analyse de Big Data (IABD)",
+    tl2_place:"Collège de Paris Supérieur · Campus de Lomé",
+    tl2_desc:"Machine learning supervisé et non supervisé, deep learning, data warehouse, bases NoSQL, analyse Excel avancée et anglais professionnel de l'informatique.",
+    contact_title:"Travaillons ensemble",
+    contact_desc:"Ouvert aux opportunités en data analyse, business intelligence et data science — stage, alternance ou mission. Basé à Lomé, disponible en télétravail.",
+    footer:"© 2026 AYEVA Faouzane — conçu &amp; codé à Lomé, Togo"
+  },
+  en: {
+    nav_about:"About", nav_skills:"Skills", nav_projects:"Projects", nav_path:"Background",
+    hero_eyebrow:"Lomé, Togo · Intern at ANAMET",
+    hero_role:"Data Analyst · Big Data Engineering &amp; Analytics",
+    hero_desc:"I turn <strong>climate and agricultural data</strong> into concrete decisions. B3 Big Data student and intern at Togo's National Meteorology Agency, I build machine learning pipelines, dashboards and full applications — from raw data to final product.",
+    hero_btn_projects:"View my projects →", hero_btn_cv:"⬇ Download my resume", hero_btn_contact:"Contact me",
+    spark_label:"RAINFALL · LOMÉ <b>1982 → 2024</b>",
+    about_eyebrow:"01 — About", about_title:"Data that serves the field",
+    about_p1:"Third-year student in <strong>Big Data Engineering &amp; Analytics</strong> at Collège de Paris Supérieur (Lomé Campus), currently interning at <strong>ANAMET</strong> under the direct supervision of the Director General.",
+    about_p2:"My work sits at the intersection of <strong>meteorology, agriculture and data science</strong>: seasonal forecasting, climate risk indices, crop recommendations. I enjoy building complete systems — from the training notebook to the API backend, all the way to the user interface.",
+    about_p3:"Bilingual French / English, I document and present my work in both languages.",
+    fact1:"complete data projects delivered (ML, BI, full-stack)",
+    fact2:"observations processed in a single telecom churn project",
+    fact3:"years of rainfall data analysed (1982–2024)",
+    skills_eyebrow:"02 — Skills", skills_title:"Technical stack",
+    skills_cat1:"Data Science &amp; ML", skills_cat2:"BI &amp; Data", skills_cat3:"Development", skills_cat4:"Design &amp; Modelling",
+    tag_excel:"Advanced Excel",
+    proj_eyebrow:"03 — Projects", proj_title:"Selected work",
+    filter_all:"All", filter_ml:"ML &amp; AI", filter_bi:"BI &amp; Analytics", filter_fs:"Full-stack",
+    gh_code:"View code",
+    proj1_badge:"Flagship project — ANAMET",
+    proj1_title:"SIAD — Intelligent Agricultural Decision Support System",
+    proj1_desc:"End-to-end decision-support platform for Togolese agriculture: <strong>crop recommendations</strong> (8 crops, 5 regions), 14-day weather forecasts, climate risk indices and an interactive crop calendar. ML pipeline (<strong>Random Forest</strong>, <strong>FAO-56</strong> methodology), self-contained <strong>FastAPI</strong> backend with 8 REST endpoints, <strong>React 18 + Recharts</strong> frontend in a dark violet/cyan theme.",
+    proj2_title:"ClimaCast — Climate forecasting with recurrent networks",
+    proj2_desc:"<strong>LSTM and GRU</strong> models trained on the Jena Climate Dataset for temperature forecasting, with overfitting fixes and normalisation adapted to tropical climates. Delivered with a <strong>Streamlit</strong> app, report and slide deck.",
+    tag_logreg:"Logistic regression",
+    proj3_title:"Telecom churn prediction",
+    proj3_desc:"Analysis of <strong>2.3 million observations</strong>: logistic regression with L1/L2 regularisation, KNN and supervised model comparison; <strong>PCA + K-Means</strong> for unsupervised customer segmentation.",
+    proj4_title:"Meteorological Data Warehouse — Power BI",
+    proj4_desc:"Data warehouse and <strong>Power BI</strong> dashboards built on 2024 records from <strong>5 Togolese weather stations</strong>: modelling, cleaning (French locale) and decision-oriented visualisations.",
+    tag_model:"Data modelling",
+    proj5_type:"NoSQL Database",
+    proj5_title:"EduTech Africa — MongoDB",
+    proj5_desc:"Design of a <strong>MongoDB</strong> database for an educational platform: full CRUD operations and <strong>aggregation pipelines</strong> for learning-path analytics.",
+    tag_agg:"Aggregation",
+    proj6_type:"Data Analysis",
+    proj6_title:"Rainfall analysis 1982–2024",
+    proj6_desc:"Study of <strong>42 years of rainfall data</strong> in Togo using Excel: trends, seasonality and anomalies, supporting seasonal forecasting work (<strong>wass2s</strong>, Copernicus CDS).",
+    tag_stats:"Statistics", tag_climate:"Climate",
+    path_eyebrow:"04 — Background", path_title:"Education &amp; experience",
+    tl1_date:"2026 — ONGOING",
+    tl1_title:"Data Intern — Director General's Office",
+    tl1_place:"ANAMET · National Meteorology Agency of Togo",
+    tl1_desc:"Three-month internship under the direct supervision of the Director General: development of the SIAD system, setup of seasonal forecasting (wass2s, Copernicus CDS) and design of an automated weather communication workflow (N8N + generative AI).",
+    tl2_title:"Bachelor 3 — Big Data Engineering &amp; Analytics (IABD)",
+    tl2_place:"Collège de Paris Supérieur · Lomé Campus",
+    tl2_desc:"Supervised and unsupervised machine learning, deep learning, data warehousing, NoSQL databases, advanced Excel analysis and professional English for IT.",
+    contact_title:"Let's work together",
+    contact_desc:"Open to opportunities in data analysis, business intelligence and data science — internship, apprenticeship or freelance. Based in Lomé, available remotely.",
+    footer:"© 2026 AYEVA Faouzane — designed &amp; coded in Lomé, Togo"
+  }
+};
+
+let currentLang = 'fr';
+function setLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.getElementById('langFR').classList.toggle('on', lang==='fr');
+  document.getElementById('langEN').classList.toggle('on', lang==='en');
+}
+document.getElementById('langToggle').addEventListener('click',()=>{
+  setLang(currentLang==='fr' ? 'en' : 'fr');
+});
+
+/* ---------- Filtres projets ---------- */
+(function(){
+  const btns = document.querySelectorAll('.filter-btn');
+  const projs = document.querySelectorAll('.proj');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      btns.forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      const f = btn.dataset.filter;
+      projs.forEach(p=>{
+        const cats = p.dataset.cat.split(' ');
+        p.classList.toggle('hidden', f!=='all' && !cats.includes(f));
+      });
+    });
+  });
+})();
+
+/* ---------- Compteurs animés ---------- */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = document.querySelectorAll('.counter');
+  function fmt(val, dec, suffix, lang){
+    let s = dec ? val.toFixed(dec) : Math.round(val).toString();
+    if(dec && lang==='fr') s = s.replace('.', ',');
+    return s + (suffix||'');
+  }
+  function animate(el){
+    const target = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.decimals||'0');
+    const suffix = el.dataset.suffix||'';
+    if(reduce){ el.textContent = fmt(target, dec, suffix, currentLang); return; }
+    const dur = 1400;
+    const start = performance.now();
+    function step(now){
+      const t = Math.min((now-start)/dur, 1);
+      const eased = 1 - Math.pow(1-t, 3);
+      el.textContent = fmt(target*eased, dec, suffix, currentLang);
+      if(t<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ animate(e.target); io.unobserve(e.target); } });
+  },{threshold:0.5});
+  counters.forEach(c=>io.observe(c));
+})();
+
+/* ---------- Sparkline : profil pluviométrique stylisé (saisonnalité bimodale de Lomé) ---------- */
+(function(){
+  const el = document.getElementById('spark');
+  const vals = [12,18,30,52,74,92,60,34,58,80,44,20, 15,22,36,58,70,88,55,30,62,84,40,18, 14,20,33,55,78,95,58,32,60,82,42,19];
+  vals.forEach(v=>{
+    const s=document.createElement('span');
+    s.style.height = (v/100*44)+'px';
+    el.appendChild(s);
+  });
+})();
+
+/* ---------- Pluie de données (signature) ---------- */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('rain');
+  if(reduce || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W,H,drops;
+  function resize(){
+    W = canvas.width = canvas.offsetWidth * devicePixelRatio;
+    H = canvas.height = canvas.offsetHeight * devicePixelRatio;
+    const n = Math.floor(canvas.offsetWidth/22);
+    drops = Array.from({length:n},()=>spawn(true));
+  }
+  function spawn(anywhere){
+    return {
+      x: Math.random()*W,
+      y: anywhere ? Math.random()*H : -30*devicePixelRatio,
+      len: (10+Math.random()*22)*devicePixelRatio,
+      spd: (0.6+Math.random()*1.4)*devicePixelRatio,
+      cyan: Math.random()<0.35,
+      a: 0.15+Math.random()*0.35
+    };
+  }
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    ctx.lineWidth = 1.2*devicePixelRatio;
+    ctx.lineCap = 'round';
+    for(const d of drops){
+      ctx.strokeStyle = d.cyan
+        ? 'rgba(34,211,238,'+d.a+')'
+        : 'rgba(139,92,246,'+d.a+')';
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x, d.y + d.len);
+      ctx.stroke();
+      d.y += d.spd;
+      if(d.y > H + 30){ Object.assign(d, spawn(false)); }
+    }
+    requestAnimationFrame(tick);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  tick();
+})();
+
+/* ---------- Révélation au scroll ---------- */
+(function(){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
